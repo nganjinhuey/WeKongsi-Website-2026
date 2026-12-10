@@ -7,6 +7,20 @@
  * at least two of them.
  */
 
+import {
+  AGE_BANDS,
+  COB_MONTHLY,
+  CO_SHARE_CAPS,
+  CO_SHARE_CAP_REPEAT,
+  CO_SHARE_RATES,
+  REPEAT_ADMISSION_DAYS,
+  SHARING_BASE,
+  SHARING_RATIOS,
+  minimumBalanceFor,
+  sharingCapFor,
+  type AgeBand,
+} from "@/lib/weshare-math";
+
 /**
  * The headline figures, taken from the published record rather than kept by hand:
  * membership and sharing come from the latest sharing report (Oct 2026) and the sum
@@ -26,10 +40,17 @@ export const communityStats = {
 export const programFacts = {
   /** Annual medical cost-sharing limit, in ringgit. */
   annualLimit: 1_000_000,
-  /** Monthly inpatient sharing is capped at this amount per member. */
-  sharingCap: 60,
+  /**
+   * The base monthly inpatient sharing cap, per member — what a member aged 5 to 45
+   * shares at most in a month, and the figure the other two bands are a multiple of.
+   * See `ageBandFacts` for what each band's own ceiling comes to.
+   *
+   * Aliased to the maths module rather than re-typed, so the number the page states
+   * and the number the calculator computes with cannot drift apart.
+   */
+  sharingCap: SHARING_BASE,
   /** Optional Conditional Outpatient Benefit add-on, per month. */
-  cobMonthly: 15,
+  cobMonthly: COB_MONTHLY,
   membershipMonthly: 40,
   membershipQuarterly: 100,
   membershipYearly: 360,
@@ -39,7 +60,52 @@ export const programFacts = {
   cobConditions: 17,
   waitingPeriodDays: 90,
   panelHospitals: "250+",
+  /**
+   * A member who has used hospitalisation support stays in the community for this long
+   * before they may withdraw, counted from the day the support was used.
+   */
+  withdrawalLockYears: 1,
 } as const;
+
+/**
+ * What each age band shares, keeps on hand and pays towards an admission.
+ *
+ * Derived from the maths module rather than written out, because every figure here is
+ * a product of two numbers that already live there: the band's ratio and the base. A
+ * table typed out by hand is a table that disagrees with the calculator the first time
+ * one of them is edited.
+ *
+ * `id` is the key segment the copy is keyed on — `wsx.band.<id>.label` names the band
+ * in words, because "Age 5 – 45" is text and belongs with the rest of the text.
+ */
+export const ageBandFacts = AGE_BANDS.map((band) => ({
+  id: band,
+  /** The multiple applied to this band's sharing. */
+  ratio: SHARING_RATIOS[band],
+  /** The most this band shares in a month. */
+  sharingCap: sharingCapFor(band),
+  /** What the band keeps in the Sharing Account, and what auto-billing deducts. */
+  minimumBalance: minimumBalanceFor(band),
+  /** The band's co-share, as a percentage of the approved bill. */
+  coSharePercent: Math.round(CO_SHARE_RATES[band] * 100),
+  coShareCap: CO_SHARE_CAPS[band],
+  /**
+   * The ceiling for a further admission inside `repeatWindowDays`. Equal to
+   * `coShareCap` for every band but the youngest, which is the only one the
+   * Guidelines give a separate repeat figure.
+   */
+  coShareCapRepeat: CO_SHARE_CAP_REPEAT[band],
+})) satisfies readonly { id: AgeBand }[];
+
+export type AgeBandFacts = (typeof ageBandFacts)[number];
+
+/** The same table keyed by band, for the one place that looks a single band up. */
+export const ageBandById = Object.fromEntries(
+  ageBandFacts.map((b) => [b.id, b]),
+) as Record<AgeBand, AgeBandFacts>;
+
+/** How long after an admission a further admission counts as a repeat. */
+export const repeatWindowDays = REPEAT_ADMISSION_DAYS;
 
 /**
  * The additional benefits' own limits, in ringgit, keyed to the cov.a1–a5 copy.

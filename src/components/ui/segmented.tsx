@@ -55,7 +55,10 @@ export default function Segmented<T extends string>({
             type="button"
             onClick={() => onChange(option.value)}
             aria-pressed={selected}
-            className="relative rounded-pill px-5 py-2.5 text-[14px] font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-teal-deep focus-visible:ring-offset-2 sm:px-6"
+            /* `whitespace-nowrap`: a two-word label breaking across lines makes that one
+               button taller than its neighbours, and the sliding pill — which is sized
+               by whichever button it is under — then changes height as it travels. */
+            className="relative whitespace-nowrap rounded-pill px-5 py-2.5 text-[14px] font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-teal-deep focus-visible:ring-offset-2 sm:px-6"
           >
             {selected && (
               <motion.span

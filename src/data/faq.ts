@@ -24,11 +24,11 @@ export type FaqGroup = {
 /** The WeShare plan page — everything specific to inpatient cost-sharing. */
 export const weshareFaq: FaqGroup[] = [
   { id: "join", count: 3 },
-  { id: "pay", count: 3 },
+  { id: "pay", count: 4 },
   { id: "wait", count: 2 },
   { id: "share", count: 3 },
   { id: "care", count: 2 },
-  { id: "stop", count: 2 },
+  { id: "stop", count: 3 },
 ];
 
 /** The WeCare plan page — everything specific to the outpatient subscription. */

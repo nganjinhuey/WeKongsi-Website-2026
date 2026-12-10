@@ -4,12 +4,13 @@ import React, { useEffect, useId, useRef, useState } from "react";
 import { motion, useInView, useReducedMotion } from "framer-motion";
 import { ArrowDown, Info } from "lucide-react";
 import { useTranslation } from "@/hooks/useTranslation";
-import { programFacts } from "@/data/site";
+import { ageBandById, ageBandFacts } from "@/data/site";
 import { latestReport, sharingReports } from "@/data/sharing-reports";
-import { monthlyShare, SHARING_CAP } from "@/lib/weshare-math";
+import { monthlyShare, SHARING_BASE, type AgeBand } from "@/lib/weshare-math";
 import { Section, Eyebrow } from "@/components/ui/section";
 import RichText from "@/components/RichText";
 import Reveal from "@/components/ui/reveal";
+import Segmented from "@/components/ui/segmented";
 import Orbs from "@/components/ui/orbs";
 
 const money = (n: number, dp = 0) =>
@@ -36,16 +37,23 @@ const snap = (n: number, step: number, min = 0, max = Infinity) =>
 
 /**
  * Where the opening run lands: the most recent real month in which the division came
- * out at least half as much again as the cap.
+ * out at least half as much again as the base cap.
  *
  * It has to be a month the cap visibly bit, or the demonstration demonstrates nothing
  * — October 2026 divides to RM60.65, and a bar that arrives one per cent past the mark
  * reads as a rounding error rather than as a ceiling. Derived rather than written down
  * so it follows the reports instead of drifting from them, and it falls back to the
  * latest month if no such month exists.
+ *
+ * Measured against the base rather than the selected band on purpose: this picks the
+ * opening month once, before anybody has chosen a band, and the widget opens on the
+ * band almost every member joins in.
  */
 const demoMonth =
-  [...sharingReports].reverse().find((r) => r.cost / r.active >= SHARING_CAP * 1.4) ?? latestReport;
+  [...sharingReports].reverse().find((r) => r.cost / r.active >= SHARING_BASE * 1.4) ?? latestReport;
+
+/** The band the widget opens on — the one a member is in on the day they enrol. */
+const DEFAULT_BAND: AgeBand = "5-45";
 
 const LANDING = {
   bills: snap(demoMonth.cost, BILLS_STEP, 0, BILLS_MAX),
@@ -122,6 +130,13 @@ function Slider({
  * The cap, shown by letting the reader drive the arithmetic — after the widget has
  * driven it once itself.
  *
+ * Where the ceiling sits depends on the member's age band, so the band is a control
+ * rather than a footnote: the two outer bands share at a multiple of what the middle
+ * one does, and a reader in one of them who is shown the middle band's figure has been
+ * told the wrong number. It opens on the middle band because that is the one every new
+ * member is in — entry runs 5 to 45 — and because that keeps the opening run a
+ * demonstration of the cap rather than of the band control.
+ *
  * The section makes one claim: your share moves, and then it stops. A pair of sliders
  * sitting still makes that claim in text and leaves the demonstration to whoever
  * bothers to drag something. So the first time the widget comes into view it runs
@@ -146,7 +161,10 @@ export default function WsxCap() {
 
   const [bills, setBills] = useState(0);
   const [members, setMembers] = useState(MEMBERS_MIN);
+  const [band, setBand] = useState<AgeBand>(DEFAULT_BAND);
   const [auto, setAuto] = useState(true);
+
+  const facts = ageBandById[band];
 
   /* A ref as well as state: the run reads it inside a rAF callback, where a state
      value captured at effect time would be stale for the rest of the run. */
@@ -187,13 +205,13 @@ export default function WsxCap() {
     return () => cancelAnimationFrame(raf);
   }, [inView, reduceMotion]);
 
-  const r = monthlyShare(bills, members, programFacts.sharingCap);
+  const r = monthlyShare(bills, members, facts.sharingCap);
 
   /* The bar is the raw share split at the cap, so both parts are shares of the same
      whole. Drawn against an absolute scale instead, a worse month shrank the teal
-     segment while the figure beside it stayed at RM60, which read as the opposite of
-     what had happened. */
-  const scaleMax = Math.max(SHARING_CAP, r.rawShare);
+     segment while the figure beside it stayed at the cap, which read as the opposite
+     of what had happened. */
+  const scaleMax = Math.max(facts.sharingCap, r.rawShare);
   const paidPct = (r.perMember / scaleMax) * 100;
   const carriedPct = Math.max(0, 100 - paidPct);
 
@@ -223,6 +241,66 @@ export default function WsxCap() {
           ref={host}
           className="relative mt-12 overflow-hidden rounded-[32px] border border-line bg-white shadow-tide-lg lg:mt-16"
         >
+          {/* ---- Who is asking ---- */}
+          {/* Across the top rather than inside the controls column, because the band
+              governs both halves: it sets the ceiling the readout draws and the figures
+              the panel states. Tucked in beside the sliders it also left the two columns
+              badly out of balance, with the readout's tinted half ending a third of the
+              way up a card the controls had stretched.
+
+              Choosing a band is not "driving the arithmetic" the way the sliders are —
+              it answers a question about the reader, not about the month — so it does
+              not stand the opening run down. */}
+          <div className="border-b border-line p-7 sm:p-9">
+            <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between sm:gap-8">
+              <div>
+                <p className="text-[13.5px] font-medium text-ink-2">{t("wsx.cap.bandLabel")}</p>
+                <Segmented
+                  className="mt-3"
+                  label={t("wsx.cap.bandLabel")}
+                  value={band}
+                  onChange={setBand}
+                  options={ageBandFacts.map((b) => ({
+                    value: b.id,
+                    label: t(`wsx.band.${b.id}.short`),
+                  }))}
+                />
+              </div>
+
+              {/* What the band means, in the three figures that follow from it. The
+                  minimum balance belongs here rather than in the readout because it is a
+                  standing fact about the member, not an outcome of the month they have
+                  just dialled in. */}
+              {/* Three columns where there is room for them, three label-and-value rows
+                  where there is not. Kept as columns on a phone, one label wrapped to a
+                  second line and the figure below it sat lower than its neighbours — the
+                  row layout has nothing to misalign. */}
+              <dl className="flex flex-col gap-2.5 sm:grid sm:grid-cols-3 sm:gap-8">
+                {[
+                  { k: "wsx.cap.ratio", v: t("wsx.cap.ratioValue", { n: facts.ratio }) },
+                  { k: "wsx.cap.monthlyCap", v: money(facts.sharingCap) },
+                  { k: "wsx.cap.minBalance", v: money(facts.minimumBalance) },
+                ].map((cell) => (
+                  <div
+                    key={cell.k}
+                    className="flex items-baseline justify-between gap-4 sm:block sm:text-right"
+                  >
+                    <dt className="text-[11px] font-semibold uppercase leading-tight tracking-[0.06em] text-ink-2">
+                      {t(cell.k)}
+                    </dt>
+                    <dd className="font-display text-[21px] font-semibold tabular-nums tracking-[-0.035em] text-deep sm:mt-1.5">
+                      {cell.v}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+
+            <p className="mt-6 max-w-3xl text-[12.5px] leading-relaxed text-ink-2">
+              {t("wsx.cap.bandNote", { balance: money(facts.minimumBalance) })}
+            </p>
+          </div>
+
           <div className="grid lg:grid-cols-[0.86fr_1.14fr]">
             {/* ---- Controls ---- */}
             <div className="border-b border-line p-7 sm:p-9 lg:border-b-0 lg:border-r">
@@ -305,7 +383,9 @@ export default function WsxCap() {
                   >
                     {money(r.perMember, 2)}
                   </motion.p>
-                  <p className="mt-2 text-[12.5px] text-ink-2">{t("wsx.cap.afterNote")}</p>
+                  <p className="mt-2 text-[12.5px] text-ink-2">
+                    {t("wsx.cap.afterNote", { amount: money(facts.sharingCap) })}
+                  </p>
                 </div>
               </div>
 
@@ -359,7 +439,7 @@ export default function WsxCap() {
               </div>
 
               <p className="mt-8 border-t border-line-2 pt-6 text-[14px] leading-relaxed text-ink-2">
-                {t(verdict)}
+                {t(verdict, { amount: money(facts.sharingCap) })}
               </p>
 
               {r.capped && (

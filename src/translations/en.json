@@ -470,7 +470,7 @@
     "q2": "How is We Kongsi different from insurance?",
     "a2": "We Kongsi is NOT an insurance product. Unlike insurance, We Kongsi is a community-driven program where members help members — there's no insurance company taking profit. Members contribute only when there are approved medical cases, making it more transparent and community-focused.",
     "q3": "How much do I contribute monthly?",
-    "a3": "Your monthly sharing depends on the approved medical cases that month, divided among all active members. Inpatient sharing is capped at RM60 per member. With the COB option you may contribute an additional RM15. The membership fee is separate and fixed at RM40/month (or RM100/quarter, RM360/year).",
+    "a3": "Your monthly sharing depends on the approved medical cases that month, divided among all active members. Inpatient sharing is capped at RM60 a month for members aged 5 to 45, RM90 from 46 up and RM120 under 5. With the COB option you may contribute an additional RM15. The membership fee is separate and fixed at RM40/month (or RM100/quarter, RM360/year).",
     "q4": "What happens if there are no approved cases?",
     "a4": "If there are no approved hospital cases in a month, no inpatient sharing is required. Your Sharing Account balance is carried forward and remains available for future months when the community needs support.",
     "q5": "What is COB (Conditional Outpatient Benefit)?",
@@ -478,7 +478,7 @@
     "q6": "Can I opt out of COB?",
     "a6": "Yes, COB is optional. You can choose an Inpatient-Only package without COB, or include COB for comprehensive outpatient support. Speak to your We Kongsi agent for details on the available options.",
     "q7": "How does sharing work in practice?",
-    "a7": "Each month, all approved medical bills are totalled and divided equally among active members. For example, if RM200,000 in bills is approved across 5,000 active members, each member shares RM40 that month. Inpatient sharing is always capped at RM60/month.",
+    "a7": "Each month, all approved medical bills are totalled and divided equally among active members. For example, if RM200,000 in bills is approved across 5,000 active members, each member shares RM40 that month. Inpatient sharing is always capped — at RM60 a month for members aged 5 to 45, and at a multiple of that for the youngest and oldest groups.",
     "q8": "How do I join We Kongsi?",
     "a8": "Membership is taken out through a referrer, so there is no sign-up form to fill in on your own. Chat with us and we will connect you with one — they will take you through the plans, check you are eligible and complete the registration with you."
   },
@@ -529,7 +529,7 @@
       "companyName": "Kita Kongsi Sdn Bhd",
       "address": "c/o WeWork Level 18, Equatorial Plaza, Jalan Sultan Ismail, 50250 Kuala Lumpur, Malaysia",
       "noteLabel": "Important Note:",
-      "note": "We Kongsi is NOT an insurance company or Takaful. The program is driven by the voluntary agreement among members to share each other's medical expenses. Every member has full rights to withdraw at any time and to stop sharing. This membership does not function as a group or individual insurance policy. The risk of each member is shared by the community and does not transfer to the company. To ensure all medical needs are fully covered, members are encouraged to also consult a licensed insurance or Takaful provider.",
+      "note": "We Kongsi is NOT an insurance company or Takaful. The program is driven by the voluntary agreement among members to share each other's medical expenses. Membership is voluntary: a member may stop sharing and withdraw at any time, except that a member who has used hospitalisation support remains with the community for one year from the date it was used. This membership does not function as a group or individual insurance policy. The risk of each member is shared by the community and does not transfer to the company. To ensure all medical needs are fully covered, members are encouraged to also consult a licensed insurance or Takaful provider.",
       "copyright": "© {{year}} Kita Kongsi Sdn Bhd. All rights reserved.",
       "privacy": "Privacy Policy",
       "terms": "Terms & Conditions",
@@ -1026,7 +1026,7 @@
       "lede": "Each plan page carries its own set of questions, written for that plan alone, alongside the Program Guidelines that govern it.",
       "ws": {
         "t": "WeShare questions",
-        "d": "Waiting periods, co-share, the RM60 cap, what happens at the hospital, and leaving.",
+        "d": "Waiting periods, co-share, the monthly sharing cap, what happens at the hospital, and leaving.",
         "cta": "Go to WeShare"
       },
       "wc": {
@@ -1730,15 +1730,15 @@
     },
     "cap": {
       "eyebrow": "Monthly sharing cap",
-      "title": "Your Share Moves With Us.\n[[It Stops at RM60]].",
-      "lede": "Some months the community needs a lot. Some months almost nothing. Whatever happens, never more than RM60 leaves your Sharing Account in a month — anything above it is carried by the community, never billed to you.",
+      "title": "Your Share Moves With Us.\nThen [[It Stops]].",
+      "lede": "Some months the community needs a lot. Some months almost nothing. Whatever happens, only so much leaves your Sharing Account in a month — anything above that ceiling is carried by the community, never billed to you. Where the ceiling sits depends on your age group.",
       "bills": "Total approved medical expenses",
       "members": "Active members",
       "before": "Shared per member",
       "beforeNote": "before the cap",
       "after": "Your monthly sharing",
-      "afterNote": "after the RM60 cap",
-      "capped": "Above the cap. You share RM60, and the balance is carried forward.",
+      "afterNote": "after your {{amount}} cap",
+      "capped": "Above the cap. You share {{amount}}, and the balance is carried forward.",
       "under": "Under the cap. You share the full amount, and nothing is carried forward.",
       "none": "No approved medical expenses this month, so there is nothing to share.",
       "carried": "Carried forward across the community",
@@ -1746,7 +1746,13 @@
       "capMark": "{{amount}} cap",
       "drag": "Drag either slider to try a different month.",
       "carriedShort": "Carried by the community",
-      "yourShare": "You share"
+      "yourShare": "You share",
+      "bandLabel": "Your age group",
+      "ratio": "Sharing ratio",
+      "ratioValue": "{{n}}×",
+      "monthlyCap": "Monthly cap",
+      "minBalance": "Minimum balance",
+      "bandNote": "Hospital admissions are more frequent at both ends of the age range, so the outer groups share at a multiple of the middle one. {{balance}} is what your Sharing Account keeps on hand, and what monthly auto-billing deducts."
     },
     "cob": {
       "eyebrow": "Conditional Outpatient Benefit (COB)",
@@ -1822,7 +1828,7 @@
     },
     "cta": {
       "title": "Healthcare Support Is\n[[Stronger Together]].",
-      "lede": "RM40 a month to be a member. A sharing contribution capped at RM60. That is the whole arrangement — and every ringgit of it is published.",
+      "lede": "RM40 a month to be a member. A sharing contribution capped at between RM60 and RM120 a month, depending on your age. That is the whole arrangement — and every ringgit of it is published.",
       "b2": "Read the FAQ"
     },
     "price": {
@@ -1861,6 +1867,17 @@
       },
       "perUnit": "a month",
       "billed": "Billed {{amount}} {{cadence}}"
+    },
+    "band": {
+      "0-4": {
+        "short": "0 – 4"
+      },
+      "5-45": {
+        "short": "5 – 45"
+      },
+      "46+": {
+        "short": "46+"
+      }
     }
   },
   "ph": {
@@ -2080,7 +2097,9 @@
       "q2": "How much is the membership fee?",
       "a2": "RM40 a month, RM100 a quarter or RM360 a year. Paying quarterly or annually costs less over a year.",
       "q3": "How much is deducted for sharing?",
-      "a3": "Never more than RM60 a month, deducted on the 7th. In a month with no approved cases, nothing is deducted at all."
+      "a3": "Never more than your age group's monthly cap — RM60 if you are 5 to 45, RM90 from 46 up and RM120 under 5 — deducted on the 7th. In a month with no approved cases, nothing is deducted at all.",
+      "q4": "How much do I keep in my Sharing Account?",
+      "a4": "A full month at your cap plus the RM15 outpatient fee: RM75 if you are 5 to 45, RM105 from 46 up and RM135 under 5. That is also what monthly auto-billing deducts."
     },
     "wait": {
       "label": "Waiting periods",
@@ -2094,7 +2113,7 @@
       "q1": "How much can be shared?",
       "a1": "Up to RM1,000,000 of eligible inpatient costs a year, and the limit renews every 12 months.",
       "q2": "Do I pay part of the bill myself?",
-      "a2": "Yes, a co-share — 10% for ages 6 to 45, 25% under 6 and 20% from 46 upwards, capped at RM500 per admission.",
+      "a2": "Yes, a co-share — 10% for ages 5 to 45, 25% under 5 and 20% from 46 upwards. It is capped at RM500 per admission, or RM1,000 for a member under 5, rising to RM2,000 on a further admission within 365 days.",
       "q3": "How do I know bills are fair?",
       "a3": "Every approved bill is reviewed against the MMA 13th Schedule of Fees, the recognised benchmark for medical charges in Malaysia."
     },
@@ -2110,7 +2129,9 @@
       "q1": "What if I miss a payment?",
       "a1": "Your membership is suspended and benefits pause. You have 26 days to settle before it is terminated.",
       "q2": "Can I get my money back if I leave?",
-      "a2": "The balance in your Sharing Account is yours and is refunded when you leave. Membership fees already paid are not refunded."
+      "a2": "The balance in your Sharing Account is yours and is refunded when you leave. Membership fees already paid are not refunded.",
+      "q3": "Can I leave whenever I want?",
+      "a3": "Yes — unless you have used hospitalisation support, in which case you stay with the community for one year from the date you used it. If a membership is terminated inside that year over an unpaid amount, what is owed for the period is collected by auto-debit."
     }
   },
   "wcq": {
@@ -2194,11 +2215,11 @@
     "money": {
       "label": "Money",
       "q1": "What does each plan cost?",
-      "a1": "WeShare is RM40 a month, RM100 a quarter or RM360 a year, plus a sharing contribution capped at RM60 a month. WeCare is RM45 a quarter or RM160 a year.",
+      "a1": "WeShare is RM40 a month, RM100 a quarter or RM360 a year, plus a sharing contribution capped at between RM60 and RM120 a month depending on your age group. WeCare is RM45 a quarter or RM160 a year.",
       "q2": "How do I pay?",
       "a2": "By auto-debit, set up with our payment partner Curlec when you join.",
       "q3": "Can I get a refund?",
-      "a3": "Your WeShare Sharing Account balance is yours and is refunded when you leave. Fees already paid are not refunded."
+      "a3": "Your WeShare Sharing Account balance is yours and is refunded when you leave. Fees already paid are not refunded. If you have used hospitalisation support, you can withdraw one year after using it."
     },
     "trust": {
       "label": "Trust & transparency",
@@ -2505,7 +2526,7 @@
         "- **At the admissions counter**, the hospital verified the member's eligibility with e-MAS.",
         "- **For the eligible admission**, e-MAS issued a Guarantee Letter to the hospital.",
         "- **Approved costs** were settled between e-MAS and the hospital directly, so the family did not need to pay the full amount upfront and claim it back afterwards.",
-        "The approved portion then entered that period's sharing report, divided across every active member and capped at RM60 per member.",
+        "The approved portion then entered that period's sharing report, divided across every active member and capped at each member's own monthly ceiling.",
         "## Being Seen Away From Home",
         "One detail is worth drawing out, because it is rarely considered until it matters. A membership is not tied to the town it was taken out in.",
         "The e-MAS panel covers 299 hospitals across 16 states and territories, and the MiCare GP panel covers 4,709 clinics in 663 towns and cities. That coverage is most valuable precisely when something goes wrong somewhere unfamiliar — on a trip, at work away from home, or while visiting family.",
@@ -2526,7 +2547,7 @@
         "- **The timing.** It arrives without notice. There is no opportunity to prepare, no instalment plan agreed in advance, and no option to postpone treatment to a more convenient time.",
         "Together, these turn a health problem into a financial one — and the financial consequences often continue long after the medical treatment has ended.",
         "## How the Community Responds",
-        "This is the central purpose of the model. The approved portion of an admission is divided across every active member for that sharing period, and no member contributes more than RM60 in a month, however heavy the month has been. Any amount above the cap is carried forward across the community rather than charged to anyone.",
+        "This is the central purpose of the model. The approved portion of an admission is divided across every active member for that sharing period, and no member contributes more than their own monthly cap — RM60 for a member aged 5 to 45 — however heavy the month has been. Any amount above the cap is carried forward across the community rather than charged to anyone.",
         "Several thousand members each contribute an amount they can comfortably manage. One member avoids losing many years of savings. That is the whole arrangement, and it is why the programme exists.",
         "## Why the Annual Limit Is Set Where It Is",
         "WeShare's medical cost-sharing limit is RM1,000,000 a year. In an ordinary month that figure can look like a marketing number.",
@@ -2577,7 +2598,7 @@
         "- **The arithmetic is not private.** Each month's approved total, active member count and per-member share is published in full.",
         "## An Honest Comparison",
         "A reader weighing the same decision deserves both sides of it.",
-        "What a member gives up is a contract of indemnity — a regulated insurer's undertaking, backed by capital, that a defined sum will be paid. What a member gains is a lower monthly cost, a monthly sharing contribution capped at RM60, and a mechanism that can be read and checked end to end.",
+        "What a member gives up is a contract of indemnity — a regulated insurer's undertaking, backed by capital, that a defined sum will be paid. What a member gains is a lower monthly cost, a monthly sharing contribution capped at RM60 a month in her age group, and a mechanism that can be read and checked end to end.",
         "Neither is automatically the better choice for everybody. They are different arrangements, and anyone moving between them should understand clearly which one they hold.",
         "## Her Own Account",
         "Honey recorded her own testimonial, and it is published on the We Kongsi channel. It is a few minutes long and worth watching for anyone currently reviewing a renewal notice and considering the alternatives.",
@@ -2608,7 +2629,7 @@
     },
     "money": {
       "t": "Where Does the Community's Money Go?",
-      "d": "How eligible medical costs are reviewed, how each month's sharing amount is calculated, and why it is capped at RM60.",
+      "d": "How eligible medical costs are reviewed, how each month's sharing amount is calculated, and why it is capped.",
       "alt": "An illustration of how community sharing works",
       "body": [
         "The question members ask most frequently is also the most important one: where does my money actually go?",
@@ -2625,7 +2646,7 @@
         "When a member is admitted to hospital, an **independent third-party administrator** reviews the case against the published Program Guidelines before anything is shared. We Kongsi does not determine what the community supports.",
         "Approved costs for the period are then divided across every active member — those who have completed the 90-day waiting period — which produces that month's per-member figure.",
         "## Why the Sharing Cap Is Central",
-        "Whatever a month's approved total comes to, **no more than RM60 is shared from a member's Sharing Account**. Any amount above the cap is carried forward across the community rather than charged to anyone.",
+        "Whatever a month's approved total comes to, **no more than one month's cap is shared from a member's Sharing Account** — RM60 for a member aged 5 to 45, and a multiple of that for the youngest and oldest age groups. Any amount above the cap is carried forward across the community rather than charged to anyone.",
         "The cap is what makes the arrangement workable in practice. Without it, a heavy month for the community would become a heavy month for every member's household budget, and a model that asks families to absorb an unpredictable cost has recreated the problem it set out to solve.",
         "With the cap in place, a member knows the maximum in advance. That is the difference between sharing a risk and simply passing it around.",
         "## And All of It Is Published",
@@ -2725,13 +2746,27 @@
       "d": "The onboarding system that went live in October 2026, and what changed for a new member."
     },
     "whatsnew": {
-      "t": "What's New in We Kongsi — November 2026",
-      "d": "The current entry age for new members, who can open an account, when support begins, and the latest programme updates.",
+      "t": "What's New in We Kongsi",
+      "d": "What each age group contributes, the entry age for new members, who can open an account, when support begins, and the latest programme updates.",
       "body": [
-        "This is a regular update on changes to the We Kongsi Program Guidelines, membership procedures, eligibility and healthcare services. It sets out where things stand as of November 2026.",
+        "This is a regular update on changes to the We Kongsi Program Guidelines, membership procedures, eligibility and healthcare services. It sets out where things stand in the current edition.",
         "## Entry Age for New Members: 5 to 45",
         "The entry age for new members is **5 to 45 years**, counted on the day of enrolment.",
         "This applies to each individual enrolled as a member, including family members enrolled under an account. A member who joins within that range remains a member as they grow older; the limit applies at the point of enrolment, not afterwards.",
+        "## What Each Age Group Contributes",
+        "Hospital admissions are more frequent at both ends of the age range, so what a member contributes is set as a multiple of what the middle group contributes. That multiple is the **sharing ratio**.",
+        "- **Aged 0 to 4 — 2×.** Sharing is capped at RM120 a month, with a minimum Sharing Account balance of RM135.",
+        "- **Aged 5 to 45 — unchanged.** Sharing is capped at RM60 a month, with a minimum balance of RM75.",
+        "- **Aged 46 and above — 1.5×.** Sharing is capped at RM90 a month, with a minimum balance of RM105.",
+        "The minimum balance is one full month at the cap plus the RM15 Conditional Outpatient Benefit fee, and it is the amount monthly auto-billing deducts from the registered payment account. A member whose balance sits below it tops up to RM150 (Standard) or RM300 (Deluxe).",
+        "We Kongsi does not benefit financially from the ratio. Its only purpose is to keep the sharing pool sustainable, so that it can continue to support every member.",
+        "## Co-Share for the Youngest Members",
+        "A member's co-share is their own portion of an approved admission, after the bill has been reviewed. For members aged 0 to 4 it is capped at **RM1,000 per admission**, rising to **RM2,000** for a further admission within 365 days of the previous one.",
+        "For every other age group the cap is RM500 per admission. There is no co-share at all at a government hospital.",
+        "## Withdrawing After Using Hospitalisation Support",
+        "A member who has used hospitalisation support may not withdraw their membership for **one year** from the date the support was used. This applies to members of every age.",
+        "If a membership is terminated inside that year because of an outstanding payment, the amount owed for the period is collected by auto-debit from the member's registered payment account.",
+        "The rule exists so that members who have received support from the community continue to contribute to it.",
         "## Who Can Open an Account, and Who Can Be Enrolled",
         "These are two different things, and the distinction matters when a family joins together.",
         "- **The account owner must be 18 or over.** The owner holds the membership account, enrols the members under it and manages them.",
@@ -2939,19 +2974,19 @@
     },
     "cost": {
       "q": "How much is it?",
-      "a": "Here's the quick version 💰 WeShare is RM40 a month, RM100 a quarter or RM360 a year, plus a sharing contribution capped at RM60 a month. WeCare is RM45 a quarter or RM160 a year."
+      "a": "Here's the quick version 💰 WeShare is RM40 a month, RM100 a quarter or RM360 a year, plus a sharing contribution capped at RM60 to RM120 a month depending on your age. WeCare is RM45 a quarter or RM160 a year."
     },
     "costWeshare": {
       "q": "WeShare price?",
-      "a": "RM40 a month, RM100 a quarter, or RM360 a year 💳 Paying quarterly or yearly works out cheaper over twelve months. On top of that is your sharing contribution, capped at RM60 a month."
+      "a": "RM40 a month, RM100 a quarter, or RM360 a year 💳 Paying quarterly or yearly works out cheaper over twelve months. On top of that is your sharing contribution, capped at RM60 a month if you're 5 to 45, RM90 from 46 up, or RM120 under 5."
     },
     "costWecare": {
       "q": "WeCare price?",
       "a": "RM45 a quarter or RM160 a year, paid up front ✨ No registration fee and no admin fee."
     },
     "sharingCap": {
-      "q": "What's the RM60 cap?",
-      "a": "It's the most you'll ever be asked for in a month 🙌 Sharing is deducted on the 7th and never goes above RM60. In a month with no approved cases, nothing comes out at all."
+      "q": "What's the sharing cap?",
+      "a": "It's the most you'll ever be asked for in a month 🙌 RM60 if you're 5 to 45, RM90 from 46 up, and RM120 under 5. It's deducted on the 7th, and in a month with no approved cases nothing comes out at all."
     },
     "payHow": {
       "q": "How do I pay?",
@@ -2959,7 +2994,7 @@
     },
     "refund": {
       "q": "Can I get a refund?",
-      "a": "Your Sharing Account balance is yours and comes back to you when you leave 💰 Membership fees you've already paid aren't refunded, though."
+      "a": "Your Sharing Account balance is yours and comes back to you when you leave 💰 Membership fees you've already paid aren't refunded. One thing to know: if you've used hospitalisation support, you stay with the community for a year from the day you used it."
     },
     "miss": {
       "q": "What if I miss a payment?",
@@ -2999,7 +3034,7 @@
     },
     "coShare": {
       "q": "Do I pay part of the bill?",
-      "a": "A small part, yes 🙂 It's called a co-share: 10% if you're 6 to 45, 25% under 6, and 20% from 46 up — and it's capped at RM500 per admission, however big the bill."
+      "a": "A small part, yes 🙂 It's called a co-share: 10% if you're 5 to 45, 25% under 5, and 20% from 46 up. It's capped at RM500 an admission — RM1,000 under 5, or RM2,000 on a further admission within a year."
     },
     "fair": {
       "q": "How do I know bills are fair?",
@@ -3047,7 +3082,7 @@
     },
     "optOut": {
       "q": "Can I skip a case?",
-      "a": "You can — taking part is voluntary 🤲 If you'd rather not share in a particular case, you're free to leave during the publishing period."
+      "a": "Taking part is voluntary 🤲 If you'd rather not share in a particular case, you're free to leave during the publishing period — unless you've used hospitalisation support yourself, in which case you stay with the community for a year from the day you used it."
     },
     "contact": {
       "q": "Who do I call?",
@@ -3068,6 +3103,10 @@
     "waitWecare": {
       "q": "Is there a waiting period?",
       "a": "None at all ⚡ Your cover starts the moment your payment is confirmed."
+    },
+    "balance": {
+      "q": "What do I keep in my account?",
+      "a": "Enough for one full month at your cap, plus the RM15 outpatient fee 🏦 That's RM75 if you're 5 to 45, RM105 from 46 up, and RM135 under 5 — and it's the same amount monthly auto-billing takes."
     }
   },
   "wa": {
