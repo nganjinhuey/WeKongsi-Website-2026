@@ -20,20 +20,35 @@ import {
   sharingCapFor,
   type AgeBand,
 } from "@/lib/weshare-math";
+import { latestReport, sharingTotals } from "@/data/sharing-reports";
+import { panelCounts } from "@/data/hospitals";
 
 /**
- * The headline figures, taken from the published record rather than kept by hand:
- * membership and sharing come from the latest sharing report (Oct 2026) and the sum
- * of all 38 of them, and the hospital count is the e-MAS panel in `hospitals.ts`.
- * Clinic coverage has no published source yet, so it stays as last supplied.
+ * The headline figures on the home page and the WeShare hero.
+ *
+ * Computed from the published record, not typed out beside it. They used to be
+ * literals under a comment claiming they came from the latest report, and the two
+ * drifted the moment a report was added without someone remembering to retype four
+ * numbers: by December 2026 the hero was quoting October's membership and a shared
+ * total that stopped a month short. A figure that has to be kept in step by hand is a
+ * figure that eventually is not.
+ *
+ * So adding a month to `sharingReports` is now the whole job, and these follow.
  */
 export const communityStats = {
-  totalMembers: 6691,
-  membersInWaitingPeriod: 417,
-  activeMembers: 6274,
-  /** Total approved medical cost shared across every monthly report since Sept 2023. */
-  sharedAmount: 6337987.89,
-  supportedHospitals: 299,
+  totalMembers: latestReport.members,
+  /** Enrolled but still inside the 90-day wait, so not yet sharing. */
+  membersInWaitingPeriod: latestReport.members - latestReport.active,
+  activeMembers: latestReport.active,
+  /**
+   * Total approved medical cost shared across every monthly report since Sept 2023.
+   * Rounded because summing forty two-decimal figures in binary floating point does
+   * not land on two decimals, and this is displayed to the sen.
+   */
+  sharedAmount: Math.round(sharingTotals.cost * 100) / 100,
+  /** The e-MAS panel, counted from the list itself. */
+  supportedHospitals: panelCounts.total,
+  /** No published source yet, so this one stays as last supplied. */
   supportedClinics: 4571,
 } as const;
 

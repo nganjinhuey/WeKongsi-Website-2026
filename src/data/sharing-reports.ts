@@ -71,6 +71,7 @@ export const sharingReports: SharingReport[] = [
   { id: "2026-09", year: 2026, month: 9, members: 6940, active: 6446, cases: 40, cost: 387825.97, perMember: 60.0, shared: 386670.0, pdf: "/reports/sharing-record-sept-2026.pdf" },
   { id: "2026-10", year: 2026, month: 10, members: 6691, active: 6274, cases: 42, cost: 380527.94, perMember: 60.0, shared: 376440.0, pdf: "/reports/sharing-record-oct-2026.pdf" },
   { id: "2026-11", year: 2026, month: 11, members: 6485, active: 6078, cases: 53, cost: 367215.07, perMember: 60.0, shared: 364680.0, pdf: "/reports/sharing-record-nov-2026.pdf" },
+  { id: "2026-12", year: 2026, month: 12, members: 6377, active: 6004, cases: 51, cost: 372490.37, perMember: 60.0, shared: 360240.0, pdf: "/reports/sharing-record-dec-2026.pdf" },
 ];
 
 /** The newest report — what the Transparency page opens on. */
