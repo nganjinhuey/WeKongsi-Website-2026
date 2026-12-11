@@ -8,10 +8,17 @@ import PageView from "@/components/PageView";
 
 type Props = { params: Promise<{ slug?: string[] }> };
 
-// Without these the catch-all renders on demand for every visit — no edge cache, a cold
+// Without this the catch-all renders on demand for every visit — no edge cache, a cold
 // start whenever traffic is thin, and no bfcache on back-navigation. Pre-rendering the
 // known routes turns every page × language combination into a static page.
-export const revalidate = 3600;
+//
+// There is deliberately no `revalidate`. Nothing a page renders comes from anywhere but
+// this repository, so there is nothing to revalidate *to*: a copy that is an hour old is
+// identical to a fresh one until the next deploy, which invalidates the cache anyway.
+// With a revalidate window the CDN had to go back to the origin — in Washington, a round
+// trip from Kuala Lumpur — every hour per path per edge node, and the visitor who
+// happened to arrive on the tick paid for it. Measured at 300–410ms against 57–77ms for
+// an edge hit. Fully static, the edge answers every time.
 export const dynamicParams = false;
 
 export function generateStaticParams(): { slug?: string[] }[] {

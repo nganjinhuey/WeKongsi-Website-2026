@@ -10,7 +10,8 @@
     "lint": "eslint .",
     "i18n:check": "node scripts/check-translations.mjs && node scripts/check-keys-exist.mjs && node scripts/check-markup.mjs",
     "check": "tsc --noEmit && npm run lint && npm run i18n:check && npm test && next build",
-    "test": "node --test \"src/**/*.test.ts\""
+    "test": "node --test \"src/**/*.test.ts\"",
+    "warm": "node scripts/warm.mjs"
   },
   "dependencies": {
     "@radix-ui/react-accordion": "^1.2.17",
